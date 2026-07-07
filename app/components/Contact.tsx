@@ -4,18 +4,10 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { Send, CheckCircle, MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { Send, CheckCircle, AlertCircle, MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { contactSchema, type ContactFormData } from '@/app/lib/schemas'
 
-const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  phone: z.string().min(10, 'Enter a valid phone number').max(15),
-  product: z.string().min(1, 'Please select a product'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-})
-
-type FormData = z.infer<typeof schema>
+type FormData = ContactFormData
 
 const contactInfo = [
   {
@@ -50,21 +42,35 @@ const contactInfo = [
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<FormData>({ resolver: zodResolver(schema) })
+  } = useForm<FormData>({ resolver: zodResolver(contactSchema) })
 
   const onSubmit = async (data: FormData) => {
-    // Simulate API call
-    await new Promise((r) => setTimeout(r, 1200))
-    console.log('Form data:', data)
-    setSubmitted(true)
-    reset()
-    setTimeout(() => setSubmitted(false), 5000)
+    setSubmitError(null)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+
+      if (!res.ok) {
+        throw new Error('Failed to send message')
+      }
+
+      setSubmitted(true)
+      reset()
+      setTimeout(() => setSubmitted(false), 5000)
+    } catch (err) {
+      console.error('Contact form submission error:', err)
+      setSubmitError('Something went wrong sending your message. Please try again or call us directly.')
+    }
   }
 
   return (
@@ -252,6 +258,13 @@ export default function Contact() {
                       </>
                     )}
                   </button>
+
+                  {submitError && (
+                    <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
+                      <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                      {submitError}
+                    </div>
+                  )}
 
                   <p className="text-center text-xs text-slate-400">
                     By submitting, you agree to be contacted by Amar Energy Industries regarding your inquiry.
