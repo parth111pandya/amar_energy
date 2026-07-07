@@ -2,8 +2,6 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { contactSchema, productLabels } from '@/app/lib/schemas'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 export async function POST(request: Request) {
   try {
     const body = await request.json()
@@ -24,16 +22,30 @@ export async function POST(request: Request) {
       )
     }
 
+    const resend = new Resend(process.env.RESEND_API_KEY)
+
     const { name, email, phone, product, message } = parsed.data
     const toAddress = process.env.CONTACT_TO_EMAIL ?? 'morbi_solar@yahoo.com'
     const fromAddress =
       process.env.CONTACT_FROM_EMAIL ?? 'Amar Energy Website <onboarding@resend.dev>'
+
+    const text = [
+      `New website inquiry from ${name}`,
+      ``,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Product Interest: ${productLabels[product] ?? product}`,
+      ``,
+      `Message:`,
+      message,
+    ].join('\n')
 
     const { data, error } = await resend.emails.send({
       from: fromAddress,
       to: toAddress,
       replyTo: email,
       subject: `New Website Inquiry from ${name}`,
+      text,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto;">
           <h2 style="color: #0f172a;">New Contact Form Submission</h2>
