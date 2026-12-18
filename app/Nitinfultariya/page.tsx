@@ -5,7 +5,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   Phone,
-  MessageCircle,
   Mail,
   MapPin,
   Download,
@@ -22,14 +21,177 @@ import {
   Globe,
   Youtube,
   Navigation,
+  Languages,
 } from 'lucide-react'
+
+type Lang = 'en' | 'gu' | 'hi'
+
+const LANGUAGES: { code: Lang; label: string }[] = [
+  { code: 'en', label: 'EN' },
+  { code: 'gu', label: 'ગુજરાતી' },
+  { code: 'hi', label: 'हिन्दी' },
+]
+
+const TRANSLATIONS: Record<
+  Lang,
+  {
+    name: string
+    company: string
+    taglineTop: string
+    cardLocationLine1: string
+    cardLocationLine2: string
+    backHeadline: string
+    backSub: string
+    front: string
+    back: string
+    flipCard: string
+    call: string
+    whatsapp: string
+    email: string
+    saveContact: string
+    saved: string
+    share: string
+    copied: string
+    brochureLabel: string
+    catalogueTitle: string
+    download: string
+    contactDetailsTitle: string
+    contactDetailsSubtitle: string
+    phoneLabel: string
+    emailLabel: string
+    locationLabel: string
+    copy: string
+    map: string
+    watchVideo: string
+    photoGallery: string
+    viewAll: string
+    findUs: string
+    directions: string
+    visitWebsite: string
+    whatsappMsg: string
+    addressFull: string
+  }
+> = {
+  en: {
+    name: 'Nitin Fultariya',
+    company: 'Amar Energy Industries',
+    taglineTop: 'Manufacturers · Morbi, Gujarat',
+    cardLocationLine1: 'Shakt Sanal, Morbi – 363 641',
+    cardLocationLine2: 'Gujarat, India',
+    backHeadline: 'Manufacturers of Solar Water Heaters',
+    backSub: 'Morbi, Gujarat · 10+ Years of Solar Expertise',
+    front: 'Front',
+    back: 'Back',
+    flipCard: 'Flip card',
+    call: 'Call',
+    whatsapp: 'WhatsApp',
+    email: 'Email',
+    saveContact: 'Save Contact',
+    saved: 'Saved!',
+    share: 'Share',
+    copied: 'Copied',
+    brochureLabel: 'Brochure · PDF (4.4 MB)',
+    catalogueTitle: 'AMAR Solar E-Catalogue',
+    download: 'Download',
+    contactDetailsTitle: 'Contact Details',
+    contactDetailsSubtitle: 'Amar Energy Industries Solar Water Heating Systems',
+    phoneLabel: 'Phone',
+    emailLabel: 'Email',
+    locationLabel: 'Location',
+    copy: 'Copy',
+    map: 'Map',
+    watchVideo: 'Watch Video',
+    photoGallery: 'Photo Gallery',
+    viewAll: 'View All',
+    findUs: 'Find Us',
+    directions: 'Directions',
+    visitWebsite: 'Visit Amar Energy Industries Website',
+    whatsappMsg: 'Hello Nitin, I would like to enquire about AMAR Solar Water Heaters.',
+    addressFull:
+      '"ENERGY FARM", Sanala-Ghunda Road, Near Lake, Shakt Sanal, MORBI – 363 641, Gujarat, India',
+  },
+  gu: {
+    name: 'નિતિન ફૂલતરિયા',
+    company: 'અમર એનર્જી ઇન્ડસ્ટ્રીઝ',
+    taglineTop: 'મેન્યુફેક્ચરર્સ · મોરબી, ગુજરાત',
+    cardLocationLine1: 'શક્ત શનાળા, મોરબી – ૩૬૩ ૬૪૧',
+    cardLocationLine2: 'ગુજરાત, ભારત',
+    backHeadline: 'સોલાર વોટર હીટરના મેન્યુફેક્ચરર્સ',
+    backSub: 'મોરબી, ગુજરાત · ૧૦+ વર્ષનો સોલાર અનુભવ',
+    front: 'આગળ',
+    back: 'પાછળ',
+    flipCard: 'કાર્ડ ફેરવો',
+    call: 'કૉલ',
+    whatsapp: 'વોટ્સએપ',
+    email: 'ઈમેઈલ',
+    saveContact: 'સેવ કરો',
+    saved: 'સેવ થયું!',
+    share: 'શેર',
+    copied: 'કૉપી',
+    brochureLabel: 'બ્રોશર · PDF (4.4 MB)',
+    catalogueTitle: 'અમર સોલાર ઈ-કેટેલોગ',
+    download: 'ડાઉનલોડ',
+    contactDetailsTitle: 'સંપર્ક વિગતો',
+    contactDetailsSubtitle: 'અમર એનર્જી ઇન્ડસ્ટ્રીઝ સોલાર વોટર હીટિંગ સિસ્ટમ્સ',
+    phoneLabel: 'ફોન',
+    emailLabel: 'ઈમેઈલ',
+    locationLabel: 'સરનામું',
+    copy: 'કૉપી',
+    map: 'નકશો',
+    watchVideo: 'વિડિયો જુઓ',
+    photoGallery: 'ફોટો ગેલેરી',
+    viewAll: 'બધા જુઓ',
+    findUs: 'અમને શોધો',
+    directions: 'દિશા',
+    visitWebsite: 'અમર એનર્જી ઇન્ડસ્ટ્રીઝ વેબસાઇટ જુઓ',
+    whatsappMsg: 'નમસ્તે નિતિનભાઈ, મને AMAR સોલાર વોટર હીટર વિશે માહિતી જોઈએ છે.',
+    addressFull:
+      '"એનર્જી ફાર્મ", સનાળા-ઘુંડા રોડ, તળાવ પાસે, શક્ત શનાળા, મોરબી – ૩૬૩ ૬૪૧, ગુજરાત, ભારત',
+  },
+  hi: {
+    name: 'नितिन फूलतरिया',
+    company: 'अमर एनर्जी इंडस्ट्रीज',
+    taglineTop: 'मैन्युफैक्चरर्स · मोरबी, गुजरात',
+    cardLocationLine1: 'शक्त सनाला, मोरबी – 363 641',
+    cardLocationLine2: 'गुजरात, भारत',
+    backHeadline: 'सोलर वॉटर हीटर के मैन्युफैक्चरर्स',
+    backSub: 'मोरबी, गुजरात · 10+ वर्षों का सोलर अनुभव',
+    front: 'आगे',
+    back: 'पीछे',
+    flipCard: 'कार्ड पलटें',
+    call: 'कॉल',
+    whatsapp: 'व्हाट्सऐप',
+    email: 'ईमेल',
+    saveContact: 'सेव करें',
+    saved: 'सेव हुआ!',
+    share: 'शेयर',
+    copied: 'कॉपी',
+    brochureLabel: 'ब्रोशर · PDF (4.4 MB)',
+    catalogueTitle: 'अमर सोलर ई-कैटलॉग',
+    download: 'डाउनलोड',
+    contactDetailsTitle: 'संपर्क विवरण',
+    contactDetailsSubtitle: 'अमर एनर्जी इंडस्ट्रीज सोलर वॉटर हीटिंग सिस्टम्स',
+    phoneLabel: 'फ़ोन',
+    emailLabel: 'ईमेल',
+    locationLabel: 'पता',
+    copy: 'कॉपी',
+    map: 'मैप',
+    watchVideo: 'वीडियो देखें',
+    photoGallery: 'फ़ोटो गैलरी',
+    viewAll: 'सभी देखें',
+    findUs: 'हमारा स्थान',
+    directions: 'दिशा',
+    visitWebsite: 'अमर एनर्जी इंडस्ट्रीज वेबसाइट देखें',
+    whatsappMsg: 'नमस्ते नितिन जी, मुझे AMAR सोलर वॉटर हीटर के बारे में जानकारी चाहिए।',
+    addressFull:
+      '"एनर्जी फार्म", सनाला-घुंडा रोड, तालाब के पास, शक्त सनाला, मोरबी – 363 641, गुजरात, भारत',
+  },
+}
 
 const PHONE_DISPLAY = '+91 98252 18572'
 const PHONE_TEL = '+919825218572'
 const WHATSAPP_NUMBER = '919825218572'
 const EMAIL = 'morbi_solar@yahoo.com'
-const FULL_ADDRESS =
-  '"ENERGY FARM", Sanala-Ghunda Road, Near Lake, Shakt Sanal, MORBI – 363 641, Gujarat, India'
 const MAPS_EMBED_URL =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4004.3377558431484!2d70.8065250756515!3d22.779254179345017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959f2c98d3137c7%3A0x634bb9329b48c07a!2sAmar%20Energy%20Industries!5e1!3m2!1sen!2sae!4v1781472838140!5m2!1sen!2sae'
 const MAPS_LINK =
@@ -62,15 +224,17 @@ function getYouTubeId(url: string) {
 }
 
 export default function NitinFultariyaPage() {
+  const [lang, setLang] = useState<Lang>('en')
   const [isFlipped, setIsFlipped] = useState(false)
   const [saved, setSaved] = useState(false)
   const [copied, setCopied] = useState<'phone' | 'email' | 'link' | null>(null)
   const [lightbox, setLightbox] = useState<number | null>(null)
   const [playingVideo, setPlayingVideo] = useState(false)
 
+  const t = TRANSLATIONS[lang]
   const youtubeId = getYouTubeId(YOUTUBE_URL)
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hello Nitin, I would like to enquire about AMAR Solar Water Heaters.'
+    t.whatsappMsg
   )}`
 
   const copyValue = async (text: string, type: 'phone' | 'email' | 'link') => {
@@ -137,8 +301,35 @@ export default function NitinFultariyaPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-[#f4f6fa] text-[#141e30] py-7 sm:py-10 px-4">
+    <div lang={lang} className="min-h-dvh bg-[#f4f6fa] text-[#141e30] py-7 sm:py-10 px-4">
       <div className="max-w-[560px] mx-auto space-y-5">
+        {/* Multi-Language Toggle */}
+        <div className="flex justify-center sm:justify-end">
+          <div
+            role="group"
+            aria-label="Select language"
+            className="inline-flex items-center gap-0.5 bg-white rounded-full border border-slate-200 p-1 shadow-sm"
+          >
+            <span className="pl-2 pr-1 text-slate-400 flex items-center" aria-hidden="true">
+              <Languages className="w-3.5 h-3.5" />
+            </span>
+            {LANGUAGES.map((item) => (
+              <button
+                key={item.code}
+                type="button"
+                onClick={() => setLang(item.code)}
+                aria-pressed={lang === item.code}
+                className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${lang === item.code
+                  ? 'bg-[#141e30] text-white shadow-sm'
+                  : 'text-slate-600 hover:text-[#141e30] hover:bg-slate-50'
+                  }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Top Centered Brand & Identity Header */}
         <header className="text-center flex flex-col items-center">
           <div className="w-[168px] sm:w-[190px] mb-2">
@@ -152,13 +343,13 @@ export default function NitinFultariyaPage() {
             />
           </div>
           <h1 className="text-[26px] sm:text-3xl font-extrabold tracking-tight text-[#111827]">
-            Nitin Fultariya
+            {t.name}
           </h1>
           <p className="text-sm font-medium text-slate-600 mt-0.5">
-            Amar Energy Industries
+            {t.company}
           </p>
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#dc2626] mt-1">
-            Manufacturers &amp; Exporters · Morbi, Gujarat
+            {t.taglineTop}
           </p>
         </header>
 
@@ -175,11 +366,11 @@ export default function NitinFultariyaPage() {
               aria-selected={!isFlipped}
               onClick={() => setIsFlipped(false)}
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors ${!isFlipped
-                  ? 'bg-[#141e30] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-[#141e30]'
+                ? 'bg-[#141e30] text-white shadow-sm'
+                : 'text-slate-600 hover:text-[#141e30]'
                 }`}
             >
-              Front
+              {t.front}
             </button>
             <button
               type="button"
@@ -187,11 +378,11 @@ export default function NitinFultariyaPage() {
               aria-selected={isFlipped}
               onClick={() => setIsFlipped(true)}
               className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors ${isFlipped
-                  ? 'bg-[#141e30] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-[#141e30]'
+                ? 'bg-[#141e30] text-white shadow-sm'
+                : 'text-slate-600 hover:text-[#141e30]'
                 }`}
             >
-              Back
+              {t.back}
             </button>
           </div>
 
@@ -201,7 +392,7 @@ export default function NitinFultariyaPage() {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-semibold text-slate-700 hover:bg-slate-50 active:scale-95 transition-all"
           >
             <RotateCw className="w-3.5 h-3.5 text-[#dc2626]" />
-            Flip card
+            {t.flipCard}
           </button>
         </div>
 
@@ -263,10 +454,10 @@ export default function NitinFultariyaPage() {
                 <div className="flex flex-col items-end justify-between h-full py-0.5 sm:py-1 text-right flex-1 min-w-0">
                   <div>
                     <h2 className="text-[14px] sm:text-[21px] font-extrabold uppercase tracking-wide text-[#111827] leading-tight">
-                      Nitin Fultariya
+                      {t.name}
                     </h2>
                     <p className="text-[10px] sm:text-[13px] font-medium text-slate-600 mt-0.5">
-                      Amar Energy Industries
+                      {t.company}
                     </p>
                     <div className="ml-auto mt-1.5 sm:mt-2 h-[3px] w-16 sm:w-28 rounded-full bg-[#dc2626]" />
                   </div>
@@ -274,8 +465,8 @@ export default function NitinFultariyaPage() {
                   <div className="space-y-1.5 sm:space-y-2.5 w-full">
                     <div className="flex items-center justify-end gap-2 sm:gap-2.5">
                       <div className="text-[9.5px] sm:text-[12px] font-medium text-slate-700 leading-tight">
-                        <p>Shakt Sanal, Morbi – 363 641</p>
-                        <p className="text-slate-500">Gujarat, India</p>
+                        <p>{t.cardLocationLine1}</p>
+                        <p className="text-slate-500">{t.cardLocationLine2}</p>
                       </div>
                       <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-[#dc2626] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
                         <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -348,10 +539,10 @@ export default function NitinFultariyaPage() {
                 />
               </div>
               <p className="mt-3 sm:mt-4 text-xs sm:text-base font-bold text-[#141e30] tracking-wide">
-                Manufacturers &amp; Exporters of Solar Water Heaters
+                {t.backHeadline}
               </p>
               <p className="mt-1 text-[10px] sm:text-xs font-medium text-slate-500">
-                Morbi, Gujarat · 10+ Years of Solar Expertise
+                {t.backSub}
               </p>
             </div>
           </div>
@@ -367,7 +558,7 @@ export default function NitinFultariyaPage() {
             className="inline-flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-[#141e30] hover:bg-[#1e2c45] active:scale-95 text-white text-xs sm:text-[13px] font-bold shadow-sm transition-all min-h-[46px]"
           >
             <Phone className="w-4 h-4 flex-shrink-0" />
-            Call
+            {t.call}
           </a>
 
           <a
@@ -376,8 +567,14 @@ export default function NitinFultariyaPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-white hover:bg-emerald-50 active:scale-95 border border-slate-200 text-[#141e30] text-xs sm:text-[13px] font-semibold shadow-sm transition-all min-h-[46px]"
           >
-            <MessageCircle className="w-4 h-4 text-[#16a34a] flex-shrink-0" />
-            WhatsApp
+            <Image
+              src="/whatsapp.png"
+              alt=""
+              width={18}
+              height={18}
+              className="w-[18px] h-[18px] object-contain flex-shrink-0"
+            />
+            {t.whatsapp}
           </a>
 
           <a
@@ -385,7 +582,7 @@ export default function NitinFultariyaPage() {
             className="inline-flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-white hover:bg-red-50 active:scale-95 border border-slate-200 text-[#141e30] text-xs sm:text-[13px] font-semibold shadow-sm transition-all min-h-[46px]"
           >
             <Mail className="w-4 h-4 text-[#dc2626] flex-shrink-0" />
-            Email
+            {t.email}
           </a>
 
           <button
@@ -396,12 +593,12 @@ export default function NitinFultariyaPage() {
             {saved ? (
               <>
                 <Check className="w-4 h-4 flex-shrink-0" />
-                <span>Saved!</span>
+                <span>{t.saved}</span>
               </>
             ) : (
               <>
                 <Download className="w-4 h-4 flex-shrink-0" />
-                <span className="sm:text-center">Save Contact</span>
+                <span className="sm:text-center">{t.saveContact}</span>
               </>
             )}
           </button>
@@ -414,12 +611,12 @@ export default function NitinFultariyaPage() {
             {copied === 'link' ? (
               <>
                 <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                Copied
+                {t.copied}
               </>
             ) : (
               <>
                 <Share2 className="w-4 h-4 text-slate-600 flex-shrink-0" />
-                Share
+                {t.share}
               </>
             )}
           </button>
@@ -433,10 +630,10 @@ export default function NitinFultariyaPage() {
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Brochure · PDF (4.4 MB)
+                {t.brochureLabel}
               </p>
               <p className="text-sm font-bold text-[#141e30] truncate">
-                AMAR Solar E-Catalogue
+                {t.catalogueTitle}
               </p>
             </div>
           </div>
@@ -446,15 +643,15 @@ export default function NitinFultariyaPage() {
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#141e30] hover:bg-[#1e2c45] active:scale-95 text-white text-xs font-bold flex-shrink-0 transition-all"
           >
             <Download className="w-4 h-4" />
-            Download
+            {t.download}
           </a>
         </section>
 
         {/* Contact Details Card (matching reference layout) */}
         <section className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
-          <h2 className="text-base font-extrabold text-[#141e30]">Contact Details</h2>
+          <h2 className="text-base font-extrabold text-[#141e30]">{t.contactDetailsTitle}</h2>
           <p className="text-xs sm:text-[13px] text-slate-500 mt-0.5 mb-5">
-            Amar Energy Industries Solar Water Heating Systems
+            {t.contactDetailsSubtitle}
           </p>
 
           <div className="divide-y divide-slate-100">
@@ -466,7 +663,7 @@ export default function NitinFultariyaPage() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    Phone
+                    {t.phoneLabel}
                   </p>
                   <a
                     href={`tel:${PHONE_TEL}`}
@@ -483,11 +680,11 @@ export default function NitinFultariyaPage() {
               >
                 {copied === 'phone' ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" /> Copied
+                    <Check className="w-3.5 h-3.5 text-emerald-600" /> {t.copied}
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-slate-500" /> Copy
+                    <Copy className="w-3.5 h-3.5 text-slate-500" /> {t.copy}
                   </>
                 )}
               </button>
@@ -501,7 +698,7 @@ export default function NitinFultariyaPage() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    Email
+                    {t.emailLabel}
                   </p>
                   <a
                     href={`mailto:${EMAIL}`}
@@ -518,11 +715,11 @@ export default function NitinFultariyaPage() {
               >
                 {copied === 'email' ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" /> Copied
+                    <Check className="w-3.5 h-3.5 text-emerald-600" /> {t.copied}
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-slate-500" /> Copy
+                    <Copy className="w-3.5 h-3.5 text-slate-500" /> {t.copy}
                   </>
                 )}
               </button>
@@ -536,10 +733,10 @@ export default function NitinFultariyaPage() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    Location
+                    {t.locationLabel}
                   </p>
                   <p className="text-xs sm:text-[13px] font-bold text-[#141e30] leading-snug">
-                    {FULL_ADDRESS}
+                    {t.addressFull}
                   </p>
                 </div>
               </div>
@@ -549,7 +746,7 @@ export default function NitinFultariyaPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex-shrink-0 transition-colors"
               >
-                Map <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+                {t.map} <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
               </a>
             </div>
           </div>
@@ -560,7 +757,7 @@ export default function NitinFultariyaPage() {
           <div className="flex items-center justify-between gap-2 mb-3.5">
             <div className="flex items-center gap-2">
               <Youtube className="w-5 h-5 text-[#dc2626]" />
-              <h2 className="text-base font-extrabold text-[#141e30]">Watch Video</h2>
+              <h2 className="text-base font-extrabold text-[#141e30]">{t.watchVideo}</h2>
             </div>
             {youtubeId && (
               <a
@@ -619,12 +816,12 @@ export default function NitinFultariyaPage() {
         {/* Photo Gallery Card */}
         <section className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2 mb-3.5">
-            <h2 className="text-base font-extrabold text-[#141e30]">Photo Gallery</h2>
+            <h2 className="text-base font-extrabold text-[#141e30]">{t.photoGallery}</h2>
             <Link
               href="/gallery"
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#dc2626] hover:underline"
             >
-              View All <ExternalLink className="w-3.5 h-3.5" />
+              {t.viewAll} <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -652,14 +849,14 @@ export default function NitinFultariyaPage() {
         {/* Location Map Card */}
         <section className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2 mb-3.5">
-            <h2 className="text-base font-extrabold text-[#141e30]">Find Us</h2>
+            <h2 className="text-base font-extrabold text-[#141e30]">{t.findUs}</h2>
             <a
               href={MAPS_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#dc2626] hover:underline"
             >
-              <Navigation className="w-3.5 h-3.5" /> Directions
+              <Navigation className="w-3.5 h-3.5" /> {t.directions}
             </a>
           </div>
           <div className="h-52 rounded-xl overflow-hidden border border-slate-200">
@@ -683,10 +880,10 @@ export default function NitinFultariyaPage() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#141e30] hover:text-[#dc2626] transition-colors"
           >
             <Globe className="w-3.5 h-3.5" />
-            Visit Amar Energy Industries Website
+            {t.visitWebsite}
           </Link>
           <p className="text-[11px] text-slate-400">
-            © {new Date().getFullYear()} Amar Energy Industries · Morbi, Gujarat
+            © {new Date().getFullYear()} {t.company} · {t.cardLocationLine2}
           </p>
         </footer>
       </div>
